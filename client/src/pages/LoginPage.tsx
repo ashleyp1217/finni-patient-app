@@ -1,6 +1,6 @@
 import { Alert, Button, InputAdornment, Paper, Stack, TextField, Typography } from '@mui/material';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { api } from '../api';
 import styles from './LoginPage.module.css';
 
@@ -13,11 +13,6 @@ export function LoginPage() {
     mutationFn: () => api.login(email, password),
     onSuccess: (provider) => queryClient.setQueryData(['me'], provider),
   });
-
-  function submit(event: FormEvent) {
-    event.preventDefault();
-    login.mutate();
-  }
 
   return (
     <Stack component="main" className={styles.page}>
@@ -33,7 +28,10 @@ export function LoginPage() {
           </Stack>
           <Typography variant="caption" className={styles.note}>Patient records workspace</Typography>
         </Stack>
-        <Stack component="form" spacing={2.2} onSubmit={submit} className={styles.form}>
+        <Stack component="form" spacing={2.2} onSubmit={(event) => {
+          event.preventDefault();
+          login.mutate();
+        }} className={styles.form}>
           <Typography variant="h5" component="h1" className={styles.formTitle}>Welcome back</Typography>
           <Typography color="text.secondary" className={styles.formDescription}>Sign in to continue to your patient list.</Typography>
           {login.isError && <Alert severity="error">{login.error.message}</Alert>}

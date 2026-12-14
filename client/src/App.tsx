@@ -1,4 +1,4 @@
-import { Alert, AppBar, Avatar, Button, CircularProgress, Container, Stack, Toolbar, Typography } from '@mui/material';
+import { Alert, AppBar, Avatar, Button, CircularProgress, Container, Toolbar, Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { Navigate, Route, Routes } from 'react-router';
 import { api } from './api';

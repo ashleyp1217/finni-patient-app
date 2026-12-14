@@ -6,7 +6,7 @@ A web app for healthcare providers to manage their patients. Each provider sees 
 
 ## Stack
 
-TypeScript, React (Vite), Express, Drizzle and PostgreSQL, with Zod validation shared between client and server.
+TypeScript, React, Express, Drizzle and PostgreSQL, with Zod validation shared between client and server.
 
 ## Setup
 
@@ -83,6 +83,7 @@ All patient routes require login.
 
 - **REST over GraphQL:** one main resource and one client. I'd reconsider with more related data or clients.
 - **Sessions over JWTs:** logout and revocation take effect immediately.
+- **Page numbers over cursor pagination:** each provider currently has a small patient list, so page-number pagination is simple and supports direct navigation to numbered pages. I'd reconsider cursor pagination if lists grow large, later pages become slow, or inserts during browsing cause confusing repeats or skips. A cursor should include the selected sort value and patient ID as a stable tie-breaker.
 - **Access control on the server:** every patient query is scoped to the logged-in provider. Another provider's patient returns 404.
 - **No delete:** the `churned` status covers patients who leave.
 
