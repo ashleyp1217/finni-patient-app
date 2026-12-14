@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, ilike, or } from 'drizzle-orm';
+import { and, asc, count, desc, eq, ilike, inArray, or } from 'drizzle-orm';
 import type { CreatePatientInput, ListPatientsQuery, UpdatePatientInput } from '@patient-app/shared';
 import { db } from '../db/index';
 import { patients } from '../db/schema';
@@ -8,7 +8,7 @@ const owned = (providerId: string, id: string) =>
   and(eq(patients.providerId, providerId), eq(patients.id, id));
 
 export async function listPatients(providerId: string, query: ListPatientsQuery) {
-  const { search, status, sort, order, page, pageSize } = query;
+  const { search, status, statuses, sort, order, page, pageSize } = query;
 
   // Each word must match one of the names. %, _ and \ are treated literally.
   const terms = (search ?? '').split(/\s+/).filter(Boolean);
@@ -20,9 +20,10 @@ export async function listPatients(providerId: string, query: ListPatientsQuery)
       ilike(patients.lastName, pattern),
     );
   });
+  const selectedStatuses = statuses?.length ? statuses : status ? [status] : undefined;
   const where = and(
     eq(patients.providerId, providerId),
-    status ? eq(patients.status, status) : undefined,
+    selectedStatuses ? inArray(patients.status, selectedStatuses) : undefined,
     ...matches,
   );
   const direction = order === 'asc' ? asc : desc;

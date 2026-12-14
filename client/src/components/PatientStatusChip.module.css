@@ -1,0 +1,5 @@
+.chip { font-weight: 700; }
+.chip.inquiry { color: #b65b2b; background: var(--color-orange-soft); }
+.chip.onboarding { color: #6255bd; background: var(--color-purple-soft); }
+.chip.active { color: var(--color-green); background: var(--color-green-soft); }
+.chip.churned { color: #777482; background: var(--color-gray-soft); }

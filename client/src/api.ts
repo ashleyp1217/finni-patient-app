@@ -32,7 +32,11 @@ export const api = {
   logout: () => request<void>('/auth/logout', 'POST'),
   listPatients: (query: Partial<ListPatientsQuery>) => {
     const entries = Object.entries(query).filter(([, v]) => v !== undefined && v !== '');
-    const params = new URLSearchParams(entries.map(([k, v]) => [k, String(v)]));
+    const params = new URLSearchParams();
+    for (const [key, value] of entries) {
+      if (Array.isArray(value)) value.forEach((item) => params.append(key, String(item)));
+      else params.set(key, String(value));
+    }
     return request<PatientList>(`/patients?${params}`);
   },
   getPatient: (id: string) => request<Patient>(`/patients/${id}`),

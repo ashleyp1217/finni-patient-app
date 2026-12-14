@@ -28,6 +28,10 @@ export const updatePatientSchema = createPatientSchema
 export const listPatientsSchema = z.strictObject({
   search: z.string().trim().max(100).optional(),
   status: z.enum(PATIENT_STATUSES).optional(),
+  statuses: z.preprocess(
+    (value) => value === undefined ? undefined : Array.isArray(value) ? value : [value],
+    z.array(z.enum(PATIENT_STATUSES)).max(PATIENT_STATUSES.length),
+  ).optional(),
   sort: z.enum(['lastName', 'firstName', 'dateOfBirth', 'status', 'createdAt']).default('lastName'),
   order: z.enum(['asc', 'desc']).default('asc'),
   page: z.coerce.number().int().min(1).max(10000).default(1),
