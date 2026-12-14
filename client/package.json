@@ -8,9 +8,17 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@hookform/resolvers": "^5.9.2",
+    "@mui/material": "^7.3.11",
     "@patient-app/shared": "0.0.0",
+    "@tanstack/react-query": "^5.108.7",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-hook-form": "^7.93.0",
+    "react-router": "^7.18.7",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/react": "^19.1.0",
