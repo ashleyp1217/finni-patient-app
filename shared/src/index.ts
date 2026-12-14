@@ -1,9 +1,8 @@
 export * from './auth';
+export * from './patient';
+export * from './status';
 
 export type HealthResponse = {
   status: 'ok' | 'error';
   database: 'up' | 'down';
 };
-
-export const PATIENT_STATUSES = ['inquiry', 'onboarding', 'active', 'churned'] as const;
-export type PatientStatus = (typeof PATIENT_STATUSES)[number];

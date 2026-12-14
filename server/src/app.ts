@@ -4,6 +4,7 @@ import { pool } from './db/index';
 import { errorHandler } from './middleware/errorHandler';
 import { sessionMiddleware } from './middleware/session';
 import { authRouter } from './routes/auth';
+import { patientRouter } from './routes/patients';
 
 export const app = express();
 app.disable('x-powered-by');
@@ -23,4 +24,5 @@ app.get('/api/health', async (_req, res) => {
 
 app.use(sessionMiddleware);
 app.use('/api/auth', authRouter);
+app.use('/api/patients', patientRouter);
 app.use(errorHandler);
