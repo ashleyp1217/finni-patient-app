@@ -5,17 +5,29 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch --env-file=../.env src/index.ts",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx --env-file=../.env src/db/seed.ts",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
     "@patient-app/shared": "0.0.0",
+    "argon2": "^0.44.0",
+    "connect-pg-simple": "^10.0.0",
+    "drizzle-orm": "~0.45.2",
     "express": "^5.1.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
     "pg": "^8.16.0"
   },
   "devDependencies": {
+    "@types/connect-pg-simple": "^7.0.3",
     "@types/express": "^5.0.0",
+    "@types/express-session": "^1.19.0",
     "@types/node": "^22.0.0",
     "@types/pg": "^8.15.0",
+    "drizzle-kit": "~0.31.0",
     "tsx": "^4.20.0"
   }
 }
