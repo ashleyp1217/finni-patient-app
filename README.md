@@ -58,12 +58,13 @@ Commit the generated files in `server/drizzle/`.
 ## Tests and checks
 
 ```bash
-npm test
+npm test -w client
+npm test -w server
 npm run typecheck
 npm run lint
 ```
 
-Tests need Docker running. They use a separate `patient_app_test` database and leave demo data alone.
+Client tests run in jsdom and don't need Docker. Server integration tests need Docker Desktop running; they use a separate `patient_app_test` database and leave demo data alone. `npm test` is also available as a shortcut for the server tests.
 
 ## API
 
