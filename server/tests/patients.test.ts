@@ -49,6 +49,18 @@ describe('access control', () => {
 });
 
 describe('patients', () => {
+  it('creates and lists a patient without an address', async () => {
+    const a = await loginAs('a');
+    const input = { firstName: 'Maya', lastName: 'Testa', dateOfBirth: '1990-04-12', status: 'active' };
+    const created = await a.post('/api/patients').send(input).expect(201);
+    expect(created.body).toMatchObject({ ...input, addressLine1: null, city: null, state: null, postalCode: null });
+    const list = await a.get('/api/patients').expect(200);
+    expect(list.body.total).toBe(1);
+    expect(list.body.items[0].id).toBe(created.body.id);
+    const detail = await a.get(`/api/patients/${created.body.id}`).expect(200);
+    expect(detail.body).toMatchObject(input);
+  });
+
   it('returns the requested page and total and enforces page-size limits', async () => {
     const { a } = await setup();
     for (let i = 1; i <= 12; i += 1) {

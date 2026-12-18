@@ -1,10 +1,10 @@
-import { Alert, Avatar, Checkbox, Chip, CircularProgress, FormControl, InputLabel, LinearProgress, Link, ListItemText, MenuItem, OutlinedInput, Paper, Select, Stack, Table, TableBody,
+import { Alert, Avatar, Button, Checkbox, Chip, CircularProgress, FormControl, InputLabel, LinearProgress, Link, ListItemText, MenuItem, OutlinedInput, Paper, Select, Stack, Table, TableBody,
   TableCell, TableContainer, TableHead, TablePagination, TableRow, TableSortLabel, TextField,
   Typography } from '@mui/material';
 import { PATIENT_STATUSES, type ListPatientsQuery, type PatientStatus } from '@patient-app/shared';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
-import { Link as RouterLink } from 'react-router';
+import { Link as RouterLink, useLocation } from 'react-router';
 import { api } from '../api';
 import { PatientStatusChip } from '../components/PatientStatusChip';
 import styles from './PatientListPage.module.css';
@@ -36,6 +36,7 @@ function formatDateOfBirth(date: string) {
 }
 
 export function PatientListPage() {
+  const location = useLocation();
   const [columnWidths, setColumnWidths] = useState<ColumnWidths>(loadColumnWidths);
   const resize = useRef<{ key: ColumnKey; startX: number; startWidth: number } | null>(null);
   const tableWidth = columns.reduce((total, { key }) => total + columnWidths[key], 0);
@@ -53,7 +54,7 @@ export function PatientListPage() {
 
   // Search terms stay in component state, out of the address bar and history.
   const [query, setQuery] = useState<Partial<ListPatientsQuery>>({
-    page: 1, pageSize: 10, sort: 'lastName', order: 'asc',
+    page: 1, pageSize: 10, sort: location.state?.newPatient ? 'createdAt' : 'lastName', order: location.state?.newPatient ? 'desc' : 'asc',
   });
   const patients = useQuery({
     queryKey: ['patients', query],
@@ -71,6 +72,7 @@ export function PatientListPage() {
           <Typography variant="h5" component="h1" className={styles.title}>Patients</Typography>
           <Typography color="text.secondary">Review and manage the patients assigned to you.</Typography>
         </Stack>
+        <Button component={RouterLink} to="/patients/new" variant="contained" color="secondary">Add patient</Button>
       </Stack>
       <Paper className={styles.card}>
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} className={styles.toolbar}>

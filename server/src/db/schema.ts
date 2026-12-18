@@ -25,11 +25,11 @@ export const patients = pgTable(
     lastName: text('last_name').notNull(),
     dateOfBirth: date('date_of_birth', { mode: 'string' }).notNull(),
     status: patientStatus('status').notNull().default('inquiry'),
-    addressLine1: text('address_line1').notNull(),
+    addressLine1: text('address_line1'),
     addressLine2: text('address_line2'),
-    city: text('city').notNull(),
-    state: varchar('state', { length: 2 }).notNull(),
-    postalCode: varchar('postal_code', { length: 10 }).notNull(),
+    city: text('city'),
+    state: varchar('state', { length: 2 }),
+    postalCode: varchar('postal_code', { length: 10 }),
     createdAt,
     updatedAt: timestamp('updated_at', { withTimezone: true })
       .notNull()

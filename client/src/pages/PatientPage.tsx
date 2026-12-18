@@ -59,9 +59,9 @@ export function PatientPage() {
         <Paper className={styles.formCard}>
           <PatientForm
             patient={p}
-            onSaved={(saved) => {
+            onSaved={() => {
               setEditing(false);
-              if (!id) navigate(`/patients/${saved.id}`, { replace: true });
+              if (!id) navigate('/', { replace: true, state: { newPatient: true } });
             }}
             onCancel={() => (p ? setEditing(false) : navigate('/'))}
           />
@@ -80,8 +80,8 @@ export function PatientPage() {
             </Paper>
             <Paper variant="outlined" className={`${styles.detailCard} ${styles.addressCard}`}>
               <Typography className={styles.sectionTitle}>Address</Typography>
-              <Typography fontWeight={600}>{p.addressLine1}{p.addressLine2 ? `, ${p.addressLine2}` : ''}</Typography>
-              <Typography color="text.secondary">{p.city}, {p.state} {p.postalCode}</Typography>
+              <Typography fontWeight={600}>{[p.addressLine1, p.addressLine2].filter(Boolean).join(', ') || '—'}</Typography>
+              <Typography color="text.secondary">{[p.city, [p.state, p.postalCode].filter(Boolean).join(' ')].filter(Boolean).join(', ')}</Typography>
             </Paper>
           </div>
       )}

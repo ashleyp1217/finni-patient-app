@@ -24,8 +24,8 @@ const sections = [
     title: 'Address',
     description: 'Current mailing address.',
     fields: [
-      ['addressLine1', 'Address line 1'], ['addressLine2', 'Address line 2 (optional)'],
-      ['city', 'City'], ['state', 'State'], ['postalCode', 'ZIP code'],
+      ['addressLine1', 'Address line 1 (optional)'], ['addressLine2', 'Address line 2 (optional)'],
+      ['city', 'City (optional)'], ['state', 'State (optional)'], ['postalCode', 'ZIP code (optional)'],
     ],
   },
 ] as const;
@@ -86,6 +86,7 @@ export function PatientForm({ patient, onSaved, onCancel }: Props) {
                   {name === 'status' && PATIENT_STATUSES.map((status) => (
                     <MenuItem key={status} value={status}><PatientStatusChip status={status} /></MenuItem>
                   ))}
+                  {name === 'state' && <option value="">Select a state</option>}
                   {name === 'state' && usStates.map((state) => (
                     <option key={state.abbreviation} value={state.abbreviation}>{state.name}</option>
                   ))}

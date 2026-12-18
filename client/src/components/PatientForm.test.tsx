@@ -38,10 +38,10 @@ describe('PatientForm', () => {
     await user.type(screen.getByRole('textbox', { name: 'First name' }), 'Maya');
     await user.type(screen.getByRole('textbox', { name: 'Last name' }), 'Testa');
     await user.type(screen.getByLabelText('Date of birth'), '1990-04-12');
-    await user.type(screen.getByRole('textbox', { name: 'Address line 1' }), '1 Example Street');
-    await user.type(screen.getByRole('textbox', { name: 'City' }), 'Springfield');
-    await user.selectOptions(screen.getByRole('combobox', { name: 'State' }), 'CA');
-    await user.type(screen.getByRole('textbox', { name: 'ZIP code' }), '90000');
+    await user.type(screen.getByRole('textbox', { name: /address line 1/i }), '1 Example Street');
+    await user.type(screen.getByRole('textbox', { name: /city/i }), 'Springfield');
+    await user.selectOptions(screen.getByRole('combobox', { name: /state/i }), 'CA');
+    await user.type(screen.getByRole('textbox', { name: /zip code/i }), '90000');
 
     await user.click(screen.getByRole('combobox', { name: 'Status' }));
     await user.click(screen.getByRole('option', { name: 'Active' }));

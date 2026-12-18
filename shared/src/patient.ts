@@ -14,11 +14,11 @@ export const createPatientSchema = z.strictObject({
     .refine((d) => d >= '1900-01-01', 'Must be 1900 or later')
     .refine((d) => d <= new Date().toISOString().slice(0, 10), 'Cannot be in the future'),
   status: z.enum(PATIENT_STATUSES),
-  addressLine1: required,
+  addressLine1: optional,
   addressLine2: optional,
-  city: required,
-  state: z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/, 'Use a 2-letter code'),
-  postalCode: z.string().trim().regex(/^\d{5}(-\d{4})?$/, 'Use 12345 or 12345-6789'),
+  city: optional,
+  state: z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/, 'Use a 2-letter code').or(z.literal('').transform(() => null)).nullable().optional(),
+  postalCode: z.string().trim().regex(/^\d{5}(-\d{4})?$/, 'Use 12345 or 12345-6789').or(z.literal('').transform(() => null)).nullable().optional(),
 });
 
 export const updatePatientSchema = createPatientSchema
